@@ -13,7 +13,7 @@ export const RULES = [
   {
     id: 'secret',
     severity: 'error',
-    re: /AKIA[0-9A-Z]{16}|(password|passwd|secret|api[_-]?key|token)\s*[:=]\s*["'][^"']{8,}["']/i,
+    re: /AKIA[0-9A-Z]{16}|\b(sk|rk)_(live|test)_[0-9A-Za-z]{10,}|\b\w*(password|passwd|secret|token|key)\w*\s*[:=]\s*["'][^"']{8,}["']/i,
     message: 'Possible hard-coded secret. Move it to an environment variable or secret store.',
   },
   {
