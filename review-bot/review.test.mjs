@@ -28,7 +28,13 @@ test('detects debug output, secrets, eval and TODO on added lines only', () => {
   ].join('\n');
   const { findings } = analyze([{ filename: 'src/app.js', additions: 5, deletions: 0, patch }]);
   const rules = findings.map((f) => `${f.line}:${f.rule}`);
-  assert.deepEqual(rules, ['2:secret', '3:eval', '4:debug-output', '5:todo']);
+  assert.deepEqual(rules, ['1:secret', '2:secret', '3:eval', '4:debug-output', '5:todo']);
+});
+
+test('catches Stripe-style keys and camelCase key names', () => {
+  const patch = '@@ -0,0 +1,2 @@\n+const stripeKey = "sk_live_51HqExampleSecret";\n+const dbPassword = "hunter2hunter2";';
+  const { findings } = analyze([{ filename: 'src/p.js', additions: 2, deletions: 0, patch }]);
+  assert.deepEqual(findings.map((f) => `${f.line}:${f.rule}`), ['1:secret', '2:secret']);
 });
 
 test('ignores removed lines and skipped paths', () => {
