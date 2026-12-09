@@ -7,6 +7,8 @@ export function charge(amount, currency) {
   return { ok: true, amount, currency };
 }
 
+const discounts = { SPRING10: 0.1 };
+
 export function evaluateCoupon(code) {
-  return eval("discount_" + code);
+  return discounts[code] ?? 0;
 }
