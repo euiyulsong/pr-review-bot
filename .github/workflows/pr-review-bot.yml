@@ -2,7 +2,7 @@ name: PR Review Bot
 
 on:
   pull_request:
-    types: [opened, synchronize, reopened, ready_for_review]
+    types: [opened, synchronize, reopened, ready_for_review, review_requested]
   issue_comment:
     types: [created]
 
@@ -12,7 +12,7 @@ permissions:
 
 jobs:
   review:
-    # Runs on PR open / new commits, or when someone comments "/review" on a PR.
+    # Runs on PR open / new commits / review request, or when someone comments "/review" on a PR.
     if: >-
       github.event_name == 'pull_request' ||
       (github.event.issue.pull_request && startsWith(github.event.comment.body, '/review'))

@@ -9,6 +9,7 @@ GitHub Actions 기반의 규칙형 PR 리뷰 봇입니다. Orca 워크스페이�
 | PR 생성 | `pull_request: opened` | 리뷰 1건 (COMMENT) |
 | 새 커밋 push | `pull_request: synchronize` | 리뷰 1건 (재검사) |
 | `/review` 댓글 | `issue_comment: created` + 본문이 `/review`로 시작 | 리뷰 1건 |
+| 리뷰어 요청 | `pull_request: review_requested` | 리뷰 1건 |
 
 검사 항목 (추가된 줄 기준):
 
